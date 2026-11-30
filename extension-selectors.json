@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "minExtensionVersion": "1.8.3",
+  "note": "Online selector fixes for the WALFIO Chrome extension. Raise 'revision' every time you change this file. List entries are tried before the built-in ones.",
+  "providers": {}
+}
