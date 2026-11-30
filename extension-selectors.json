@@ -1,7 +1,26 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "minExtensionVersion": "1.8.3",
   "note": "Online selector fixes for the WALFIO Chrome extension. Raise 'revision' every time you change this file. List entries are tried before the built-in ones.",
-  "providers": {}
+  "providers": {
+    "chatgpt": {
+      "responseContainer": [
+        "[data-markdown-text-style=\"assistant-message\"]",
+        "[data-response-body] [data-dil-response]"
+      ],
+      "sendButton": ["button[aria-label=\"Send\"]:not([disabled])"],
+      "turnNode": "[data-markdown-text-style=\"assistant-message\"], [data-message-author-role=\"assistant\"], li[data-message-role=\"assistant\"]",
+      "completeTurn": "li[data-message-role=\"assistant\"], [data-talvt-turn-state]",
+      "completeMatch": "[data-message-complete], [data-talvt-turn-state=\"complete\"]"
+    },
+    "grok": {
+      "responseContainer": [
+        "[data-testid=\"assistant-message\"] [data-response-markdown]",
+        "[data-testid=\"assistant-message\"]"
+      ],
+      "turnNode": "[data-testid=\"assistant-message\"], div[class*=\"response-content-markdown\"], div[class*=\"ResponseContent\"]",
+      "streamingIndicator": ["button[data-testid=\"composer-stop\"]"]
+    }
+  }
 }
